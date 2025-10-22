@@ -1,68 +1,25 @@
 import { View, Text, TextInput, ScrollView, StyleSheet } from "react-native";
-import { useState } from "react";
 import todos from "../data/todos";
-
-type Todo = {
-  id: number;
-  title: string;
-  completed: boolean;
-};
+import TodoCard from "./TodoCard";
 
 export default function TodoFilterApp() {
-  // Search/filter state
-  const [searchText, setSearchText] = useState("");
-
-  // Filter todos based on search
-  const filteredTodos = todos.filter((todo) =>
-    todo.title.toLowerCase().includes(searchText.toLowerCase())
-  );
-
   return (
     <View style={styles.container}>
       <Text style={styles.title}>My Todos 📝</Text>
 
       {/* Search Bar */}
-      <TextInput
-        style={styles.searchBar}
-        placeholder="Search todos..."
-        value={searchText}
-        onChangeText={setSearchText}
-      />
+      <TextInput style={styles.searchBar} placeholder="Search todos..." />
 
       {/* Results count */}
       <Text style={styles.resultsText}>
-        Showing {filteredTodos.length} of {todos.length} todos
+        Showing {todos.length} of {todos.length} todos
       </Text>
 
       {/* Todo List */}
       <ScrollView style={styles.todoList}>
-        {filteredTodos.length > 0 ? (
-          filteredTodos.map((todo) => (
-            <View
-              key={todo.id}
-              style={[styles.todoCard, todo.completed && styles.completedTodo]}
-            >
-              <View style={styles.todoContent}>
-                <Text
-                  style={[
-                    styles.todoTitle,
-                    todo.completed && styles.completedText,
-                  ]}
-                >
-                  {todo.title}
-                </Text>
-                <Text style={styles.todoStatus}>
-                  {todo.completed ? "✅ Done" : "⏳ Pending"}
-                </Text>
-              </View>
-            </View>
-          ))
-        ) : (
-          <View style={styles.emptyState}>
-            <Text style={styles.emptyText}>No todos found 😔</Text>
-            <Text style={styles.emptySubtext}>Try a different search</Text>
-          </View>
-        )}
+        {todos.map((todo) => (
+          <TodoCard key={todo.id} todo={todo} />
+        ))}
       </ScrollView>
     </View>
   );
